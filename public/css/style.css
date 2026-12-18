@@ -1,0 +1,263 @@
+/* ============================================================
+   TEMA WARNA - cukup ubah 8 nilai di bawah ini untuk ganti warna.
+   Sekarang: KUNING (honey yellow). Pilihan lain ada di komentar.
+   (Untuk warna terang seperti kuning, teks tombol dibuat gelap di bagian bawah file.)
+   ============================================================ */
+:root {
+    --tema: #facc15;          /* warna utama (tombol, garis)         */
+    --tema-rgb: 250, 204, 21; /* sama dengan di atas, dalam format R, G, B */
+    --tema-gelap: #eab308;    /* saat tombol disorot mouse           */
+    --tema-teks: #713f12;     /* teks menu aktif (cokelat tua)       */
+    --tema-muda: #fef3c7;     /* latar menu aktif / kotak sapaan     */
+    --tema-sidebar: #fffbeb;  /* latar sidebar                       */
+    --tema-garis: #fde68a;    /* garis pinggir sidebar               */
+    --tema-latar: #fffdf5;    /* latar halaman                       */
+}
+/* Dusty rose: #b4637a | 180, 99, 122 | #9d4f66 | #7a3249 | #f8e6ec | #fdf1f4 | #f1d0da | #fffafb
+   Lavender  : #8b7bc8 | 139, 123, 200 | #7566b5 | #4f4391 | #ece9f8 | #f6f4fc | #dcd6f1 | #fcfbff
+   Sage      : #6f8f7b | 111, 143, 123 | #5a7766 | #3d5547 | #e3ede7 | #f1f6f3 | #cfdfd5 | #fbfdfc */
+
+:root {
+    --bs-primary: var(--tema);
+    --bs-primary-rgb: var(--tema-rgb);
+    --bs-primary-text-emphasis: var(--tema-teks);
+    --bs-primary-bg-subtle: var(--tema-muda);
+    --bs-primary-border-subtle: var(--tema-garis);
+    --bs-link-color: var(--tema-gelap);
+    --bs-link-color-rgb: var(--tema-rgb);
+    --bs-link-hover-color: var(--tema-teks);
+    --bs-focus-ring-color: rgba(var(--tema-rgb), 0.25);
+}
+
+body.bg-light,
+.bg-light {
+    background-color: var(--tema-latar) !important;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--tema);
+    --bs-btn-border-color: var(--tema);
+    --bs-btn-hover-bg: var(--tema-gelap);
+    --bs-btn-hover-border-color: var(--tema-gelap);
+    --bs-btn-active-bg: var(--tema-teks);
+    --bs-btn-active-border-color: var(--tema-teks);
+    --bs-btn-disabled-bg: var(--tema);
+    --bs-btn-disabled-border-color: var(--tema);
+    --bs-btn-focus-shadow-rgb: var(--tema-rgb);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--tema-gelap);
+    --bs-btn-border-color: var(--tema);
+    --bs-btn-hover-bg: var(--tema);
+    --bs-btn-hover-border-color: var(--tema);
+    --bs-btn-active-bg: var(--tema-gelap);
+    --bs-btn-active-border-color: var(--tema-gelap);
+    --bs-btn-focus-shadow-rgb: var(--tema-rgb);
+}
+
+.alert-primary {
+    --bs-alert-color: var(--tema-teks);
+    --bs-alert-bg: var(--tema-muda);
+    --bs-alert-border-color: var(--tema-garis);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--tema);
+    box-shadow: 0 0 0 0.25rem rgba(var(--tema-rgb), 0.25);
+}
+
+.table-hover > tbody > tr:hover > * {
+    --bs-table-hover-bg: var(--tema-sidebar);
+}
+
+.navbar.bg-white {
+    border-bottom-color: var(--tema) !important;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+#wrapper {
+    min-height: 100vh;
+}
+
+#sidebar-wrapper {
+    width: 15rem;
+    min-height: 100vh;
+    margin-left: -15rem;
+    flex-shrink: 0;
+    background-color: var(--tema-sidebar);
+    border-right: 1px solid var(--tema-garis);
+    transition: margin 0.25s ease-out;
+}
+
+#sidebar-wrapper .sidebar-heading {
+    padding: 1.25rem;
+}
+
+#sidebar-wrapper .brand {
+    width: 80px;
+    height: auto;
+}
+
+#sidebar-wrapper .list-group {
+    width: 15rem;
+}
+
+#page-content-wrapper {
+    display: flex;
+    min-width: 0;
+    min-height: 100vh;
+    width: 100%;
+    flex-direction: column;
+}
+
+#page-content-wrapper main {
+    flex: 1;
+}
+
+#wrapper.toggled #sidebar-wrapper {
+    margin-left: 0;
+}
+
+.list-group-item-action {
+    color: #202124;
+    background-color: transparent;
+    border: 0;
+    border-left: 3px solid transparent;
+    transition: 0.2s;
+}
+
+.list-group-item-action:hover,
+.list-group-item-action:focus,
+.list-group-item-action.active {
+    color: var(--tema-teks);
+    background-color: var(--tema-muda);
+    border-left-color: var(--tema);
+    transform: translateX(2px);
+}
+
+.guest-page {
+    min-height: 100vh;
+}
+
+.guest-page main {
+    min-height: calc(100vh - 132px);
+}
+
+.guest-logo {
+    width: 42px;
+    height: auto;
+}
+
+.login-card {
+    max-width: 430px;
+    margin: 2rem auto 0;
+}
+
+.sidebar-overlay {
+    display: none;
+}
+
+@media (max-width: 767.98px) {
+    #sidebar-wrapper {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1040;
+    }
+
+    #wrapper.toggled #sidebar-wrapper {
+        box-shadow: 0 0 1.5rem rgba(0, 0, 0, 0.35);
+    }
+
+    #wrapper.toggled .sidebar-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1030;
+        background-color: rgba(0, 0, 0, 0.35);
+    }
+}
+
+@media (min-width: 768px) {
+    #sidebar-wrapper {
+        margin-left: 0;
+    }
+
+    #wrapper.toggled #sidebar-wrapper {
+        margin-left: -15rem;
+    }
+}
+
+/* Sentuhan lembut: sudut membulat dan bayangan halus */
+.card {
+    border-radius: 1rem;
+    box-shadow: 0 4px 18px rgba(var(--tema-rgb), 0.12) !important;
+}
+
+.btn {
+    border-radius: 0.6rem;
+}
+
+.form-control,
+.form-select,
+.input-group-text {
+    border-radius: 0.6rem;
+}
+
+.input-group > .form-control,
+.input-group > .input-group-text {
+    border-radius: 0;
+}
+
+.input-group > :first-child {
+    border-top-left-radius: 0.6rem;
+    border-bottom-left-radius: 0.6rem;
+}
+
+.input-group > :last-child {
+    border-top-right-radius: 0.6rem;
+    border-bottom-right-radius: 0.6rem;
+}
+
+.list-group-item-action {
+    border-radius: 0.6rem !important;
+}
+
+.table-light {
+    --bs-table-bg: var(--tema-muda);
+    --bs-table-color: var(--tema-teks);
+}
+
+/* Penyesuaian khusus warna terang (kuning): teks gelap agar tetap terbaca */
+.btn-primary {
+    --bs-btn-color: #422006;
+    --bs-btn-hover-color: #422006;
+    --bs-btn-active-color: #422006;
+    --bs-btn-disabled-color: #422006;
+    --bs-btn-active-bg: #ca8a04;
+    --bs-btn-active-border-color: #ca8a04;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #a16207;
+    --bs-btn-hover-color: #422006;
+    --bs-btn-active-color: #422006;
+}
+
+.text-primary {
+    color: #ca8a04 !important;
+}
+
+.text-bg-primary {
+    color: #422006 !important;
+}
+
+.alert-primary i {
+    color: #ca8a04;
+}
